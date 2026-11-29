@@ -2,8 +2,6 @@
 
 A 3D object detector that keeps working when LiDAR is sparse (16 beams, like a Velodyne VLP-16) or the camera is degraded. A fine-tuned PointPillars LiDAR detector is combined with image evidence from a pretrained YOLO through a small rescoring rule, and the repository also documents a learned camera-LiDAR fusion model that did not help (a negative result, with the bugs we found on the way).
 
-KLE Technological University, Department of Electronics and Communication Engineering (CIM Lab), Independent Research Project (IRP).
-
 ## Problem Statement
 
 Software Defined Vehicles depend on perception that stays reliable in real conditions. Most 3D detectors are trained for one fixed sensor setup, usually a dense 64-beam LiDAR, and their accuracy drops sharply when that setup changes. A cheaper 16-beam LiDAR gives far fewer points, a camera can be blocked or poorly lit, and either sensor can fail on the road.
@@ -76,12 +74,8 @@ Findings along the way: a LayerNorm applied over the modality axis made the fusi
 - YOLO late fusion evaluated at 64, 32 and 16 beams, with degraded-camera tests and a lightweight YOLOv8n.
 
 **In progress**
-- Exporting the final rescoring rule as a fixed file for the buggy.
+- Deployment of the models on hardware.
 
-**Planned**
-- ONNX export and CPU benchmark of PointPillars; speed of YOLOv8n on the buggy PC.
-- VLP-16 live decoder and ROS2 nodes (YOLO, PointPillars, rescoring).
-- Camera-LiDAR calibration and mounting height measurement on the buggy, then D435 depth.
 
 ## Repository Structure
 
